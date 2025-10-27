@@ -3,12 +3,12 @@ package br.senai.sp.jandira.media_final;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+
+import java.util.Optional;
 
 public class MediaFinalApp extends Application {
 
@@ -50,23 +50,25 @@ public class MediaFinalApp extends Application {
 
         // Painel de botões
         VBox painelDeBotoes = new VBox();
-        painelDeBotoes.setPadding(new Insets(30, 10, 10, 0));
-        painelDeBotoes.setSpacing(20);
+        painelDeBotoes.setPadding(new Insets(100, 20, 10, 0));
+        painelDeBotoes.setSpacing(15);
         Button buttonCalcularMedia =  new Button("Calcular Média");
         buttonCalcularMedia.setPrefWidth(150);
-        buttonCalcularMedia.setPrefHeight(45);
+        buttonCalcularMedia.setPrefHeight(60);
         Button buttonLimpar =  new Button("Limpar");
         buttonLimpar.setPrefWidth(150);
-        buttonLimpar.setPrefHeight(45);
+        buttonLimpar.setPrefHeight(60);
         Button buttonSair =  new Button("Sair");
         buttonSair.setPrefWidth(150);
-        buttonSair.setPrefHeight(45);
+        buttonSair.setPrefHeight(60);
         painelDeBotoes.getChildren().addAll(buttonCalcularMedia, buttonLimpar, buttonSair);
 
         // Painel Formulário
         VBox painelFormulario = new VBox();
+        painelFormulario.setSpacing(5);
         painelFormulario.setPadding(new Insets(0, 0, 10, 10));
         Label labelNome = new Label("Nome do Aluno:");
+        labelNome.setPrefWidth(390);
         Label labelNota1 = new Label("Nota 1:");
         Label labelNota2 = new Label("Nota 2:");
         Label labelNota3 = new Label("Nota 3:");
@@ -94,7 +96,87 @@ public class MediaFinalApp extends Application {
         stage.show();
 
         // Eventos de clique de botões
-//        buttonCalcularMedia.addEventHandler();
+        buttonCalcularMedia.setOnAction(click ->{
+            System.out.println("Botão clicado!");
+            String nomeDigitado = textFieldNome.getText();
+            labelAluno.setText("Nome do aluno: " + nomeDigitado);
+
+            // CALCULAR MÉDIA
+            // OBTER AS NOTAS
+
+            //Criar um vetor (arry) de notas
+            double[] notas = new double[4];
+            String[] notasStr = new String[4];
+
+            notasStr[0] = textFieldNota1.getText();
+            notas[0] = Double.parseDouble(notasStr[0]);
+
+            notasStr[1] = textFieldNota2.getText();
+            notas[1] = Double.parseDouble(notasStr[1]);
+
+            notasStr[2] = textFieldNota3.getText();
+            notas[2] = Double.parseDouble(notasStr[2]);
+
+            notasStr[3] = textFieldNota4.getText();
+            notas[3] = Double.parseDouble(notasStr[3]);
+
+            // USO DE LOOP while (Enquanto)
+            int volta = 0;
+            while (volta < 10){
+                System.out.println("SENAI JANDIRA");
+                volta = volta + 1;
+            }
+
+            double mediaFinal = 0.0;
+            int i = 0;
+            while (i < notas.length){
+                mediaFinal = mediaFinal + notas[i];
+                i = i + 1;
+            }
+
+            mediaFinal = mediaFinal / notas.length;
+
+            String mediaFinalStr = String.format("%.1f", mediaFinal);
+
+            labelMediaFinal.setText("Média Final: " + mediaFinal);
+            String situacao;
+
+            if (mediaFinal <= 4) {
+                 situacao = "REPROVADO!";
+            } else if (mediaFinal >= 6) {
+                situacao = "APROVADO!";
+            } else {
+                situacao = "RECUPERAÇÃO!";
+            }
+
+            labelSituacao.setText("Situação: " + situacao);
+        });
+
+        buttonLimpar.setOnAction(click ->{
+            textFieldNome.clear();
+            textFieldNota1.clear();
+            textFieldNota2.clear();
+            textFieldNota3.clear();
+            textFieldNota4.clear();
+            labelMediaFinal.setText("Média Final: ");
+            labelSituacao.setText("Situação: ");
+            labelAluno.setText("Nome do aluno: ");
+            textFieldNome.requestFocus();
+        });
+
+        buttonSair.setOnAction(click ->{
+            Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, "Confirma a saída?", ButtonType.YES, ButtonType.NO);
+            Optional<ButtonType> botaoPressionado = alerta.showAndWait();
+
+            if (botaoPressionado.get() == ButtonType.YES){
+                Alert alerta2 = new Alert(Alert.AlertType.INFORMATION, "Até logo!");
+                alerta2.showAndWait();
+                System.exit(0);
+            }
+
+
+//            System.exit(0);
+        });
 
     }
 }
