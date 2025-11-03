@@ -32,13 +32,11 @@ public class MediaFinalApp extends Application {
 
         stage.setScene(scene);
 
-
         Label labelTitulo = new Label();
         labelTitulo.setText("Escola \"Prof. Vincente Amato\"");
         // Fomatação do texto da Label
         labelTitulo.setStyle("-fx-text-fill: #ff2300;-fx-font-size: 32;-fx-font-weight: bold;");
         labelTitulo.setPadding(new Insets(10, 0, 10, 10));
-
 
         // Painel de resultados - Parte de baixo
         VBox painelResultado = new VBox();
@@ -86,7 +84,6 @@ public class MediaFinalApp extends Application {
                 labelNota4, textFieldNota4
         );
 
-
         root.setTop(labelTitulo);               // Orientação dos conteúdos
         root.setBottom(painelResultado);
         root.setRight(painelDeBotoes);
@@ -101,7 +98,6 @@ public class MediaFinalApp extends Application {
             String nomeDigitado = textFieldNome.getText();
             labelAluno.setText("Nome do aluno: " + nomeDigitado);
 
-            // CALCULAR MÉDIA
             // OBTER AS NOTAS
 
             //Criar um vetor (arry) de notas
@@ -134,6 +130,7 @@ public class MediaFinalApp extends Application {
                 i = i + 1;
             }
 
+            // CALCULAR MÉDIA
             mediaFinal = mediaFinal / notas.length;
 
             String mediaFinalStr = String.format("%.1f", mediaFinal);
@@ -174,8 +171,6 @@ public class MediaFinalApp extends Application {
                 System.exit(0);
             }
 
-
-//            System.exit(0);
         });
 
     }
